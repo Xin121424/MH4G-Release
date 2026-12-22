@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MH猎友4G</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MH猎友4G"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#211b31"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" href="./icon-192.png"></head>
+<body style="margin:0;background:#211b31;color:#fff4d9;font:16px system-ui;text-align:center">
+<main style="padding:25vh 22px 0"><img src="./apple-touch-icon.png" width="106" height="106" style="border-radius:23px" alt=""><h1 style="font-size:24px">MH猎友4G</h1>
+<progress id="bar" max="100" style="accent-color:#ffda72"></progress><p id="hint" role="status">首次打开，正在准备离线资料…</p></main>
+<script>
+(async()=>{
+ const hint=document.querySelector('#hint'),bar=document.querySelector('#bar');
+ if(!isSecureContext||!navigator.serviceWorker){hint.textContent='请用 Safari 打开 HTTPS 网址。';bar.hidden=true;return}
+ const sw=navigator.serviceWorker;
+ let once=false;
+ function openApp(){if(!once){once=true;location.reload()}}
+ function failed(){bar.hidden=true;hint.textContent='网络或存储空间不足，请检查后刷新重试。'}
+ sw.addEventListener('message',e=>{if(e.data?.progress){bar.value=e.data.progress;hint.textContent='正在准备离线资料 · '+bar.value+'%'}});
+ sw.addEventListener('controllerchange',openApp);
+ try{
+  const reg=await sw.register('./sw.js',{updateViaCache:'none'});
+  const check=w=>{if(w)w.addEventListener('statechange',()=>{if(w.state==='redundant'&&!reg.active)failed()})};
+  reg.onupdatefound=()=>check(reg.installing);check(reg.installing);
+  await sw.ready;
+  if(sw.controller)openApp();
+ }catch{failed()}
+})();
+</script></body></html>
