@@ -1,6 +1,7 @@
 (()=>{
 
-let reg,version='',refreshing=false;
+const version='v1.1.2r5';
+let reg,refreshing=false;
 const id=k=>document.getElementById(k);
 const status=s=>{if(id('msg'))id('msg').textContent=s};
 function announce(waiting){
@@ -21,25 +22,15 @@ function watch(sw){
 }
 window.hunterPwaCheck=async()=>{
  try{
+  if(!reg&&navigator.serviceWorker)reg=await navigator.serviceWorker.getRegistration('./');
   if(!reg)throw Error();
   if(reg.waiting)return announce(reg.waiting);
   await reg.update();
   if(reg.waiting)return announce(reg.waiting);
   if(reg.installing){watch(reg.installing);return}
-  alert('已是最新网页版本 · '+version+'。')
+  alert('当前已是最新版本 · '+version+'。')
  }catch{alert('暂时无法检查更新。请确认网络后重试。')}
 };
-function label(){
- const channel=new MessageChannel();
- channel.port1.onmessage=e=>{
-  version=e.data;window.hunterWebVersion=version;
-  if(id('build'))id('build').textContent=version;
-  const credits=id('credits')||id('app')?.firstElementChild?.shadowRoot?.querySelector('#credits');
-  if(credits)credits.textContent='来源与鸣谢 · '+version;
-  channel.port1.close()
- };
- navigator.serviceWorker.controller?.postMessage('VERSION',[channel.port2])
-}
 window.DexAlbum98={save(name,src){
  const str=atob(src.split(',')[1]),buf=Uint8Array.from(str,c=>c.charCodeAt(0));
  const file=new File([buf],name+'.png',{type:'image/png'});
@@ -50,7 +41,7 @@ addEventListener('load',async()=>{
  if(id('check'))id('check').onclick=window.hunterPwaCheck;
  if(!isSecureContext||!navigator.serviceWorker){status('请使用 Safari 打开 HTTPS 网页，无法直接打开本地文件。');return}
  const sw=navigator.serviceWorker;
- sw.addEventListener('controllerchange',()=>{if(refreshing)location.reload();else label()});
+ sw.addEventListener('controllerchange',()=>{if(refreshing)location.reload()});
  try{
   reg=await sw.register('./sw.js',{updateViaCache:'none'});
   reg.onupdatefound=()=>watch(reg.installing);
@@ -58,7 +49,7 @@ addEventListener('load',async()=>{
   if(reg.installing&&sw.controller)watch(reg.installing);
   await sw.ready;
   if(!sw.controller)await new Promise(resolve=>sw.addEventListener('controllerchange',resolve,{once:true}));
-  label();addEventListener('hashchange',()=>setTimeout(label,150));
+
   if(navigator.onLine)reg.update().catch(()=>{})
  }catch{status('离线环境未就绪。请连接网络后重新打开。')}
 });
