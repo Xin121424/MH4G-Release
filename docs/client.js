@@ -1,6 +1,6 @@
 (()=>{
 
-const version='v1.1.2r5';
+const version='v1.1.5';
 let reg,refreshing=false;
 const id=k=>document.getElementById(k);
 const status=s=>{if(id('msg'))id('msg').textContent=s};
@@ -8,9 +8,9 @@ function announce(waiting){
  if(id('pwaUpdate'))return;
  const d=document.createElement('dialog');d.id='pwaUpdate';
  d.style.cssText='width:min(86vw,355px);border:0;border-radius:18px;padding:22px;background:#30243e;color:#fff7ea;font:16px/1.6 system-ui';
- d.innerHTML='<b>网页更新已就绪</b><p>刷新前请保存正在编辑的内容。本机收藏会保留。</p><button>稍后</button> <button>立即更新</button>';
- for(const b of d.querySelectorAll('button'))b.style.cssText='color:#211b31;border:0;padding:12px 18px;background:#ffda80;border-radius:10px;font:inherit;width:auto';
- d.querySelector('button').onclick=()=>d.close();
+ d.innerHTML='<b>网页更新已就绪</b><p>刷新前请保存正在编辑的内容。本机收藏会保留。</p><button>稍后</button><button>立即更新</button>';
+ for(const b of d.querySelectorAll('button'))b.style.cssText='color:#211b31;border:0;padding:12px 2px;box-sizing:border-box;min-height:46px;background:#ffda80;border-radius:10px;font:inherit;width:calc(50% - 4px)';
+ d.querySelector('button').style.marginRight='8px';d.querySelector('button').onclick=()=>d.close();
  d.onclose=()=>d.remove();
  d.lastElementChild.onclick=()=>{refreshing=true;waiting.postMessage('APPLY')};
  document.body.append(d);d.showModal();
