@@ -45,7 +45,7 @@ function treeRows(k){
  for(const [res,,area,method] of items){
  const state={a:area,m:[types.indexOf(method)],query:D[k].n},suffix=' · '+area+' · '+['','采集','钓鱼','采矿','捕虫'][types.indexOf(method)]
  for(const [r,rare,resource] of explore)if(res===resource){let t=ranks.indexOf(r);add('探索 · '+titles[t]+(r==='LR'?(rare?'稀有':'普通'):'')+suffix,{...state,mode:0,r:t+1,rare})}
- for(const [lo,hi,resource] of levels)if(res===resource)add('公会任务 Lv. '+lo+'–'+hi+suffix,{...state,mode:1,level:lo})
+ for(const [lo,hi,resource] of levels)if(res===resource)add('公会任务 Lv. '+lo+'～'+hi+suffix,{...state,mode:1,level:lo})
  for(const [q,resource] of fixed)if(res===resource)add('固定任务 · '+D['q'+q].n+suffix,{...state,mode:2,fix:q})
  }
  for(const [r,rare,idx,id] of pig)if(id===i)add('噗吱猪 · '+titles[ranks.indexOf(r)]+(rare?'稀有':'普通'),{mode:3,r:ranks.indexOf(r)+1,rare})
