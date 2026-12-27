@@ -1,6 +1,6 @@
 (()=>{
 
-const version='v1.2.4r3';
+const version='v1.2.5';
 let reg,refreshing=false;
 const id=k=>document.getElementById(k);
 const status=s=>{if(id('msg'))id('msg').textContent=s};
